@@ -1,0 +1,58 @@
+// import
+import { View, Text, StyleSheet,Button } from 'react-native'
+import {useState} from 'react'
+
+//componentes principais
+export default function app(){
+ //declarcao
+ //
+ const [pontosTeamA, setpontosteamA]= useState(0);
+
+ //
+ function incremerntar(){
+  setpontosteamA(pontosteamA + 1)
+ }
+
+function decrementar(){
+  if (pontosTeamA 0 ){
+  setpontosteamA(pontosteamA - 1);
+  }
+} 
+//renderisasao
+return (
+// conteiner principais
+    <View style={styles.container}>
+
+      <View style= {styles.team}>
+        <Text>Equipe A</Text>
+        <Text>Pontos: {pontosTeamA}</Text>
+        <Button title="incremrntar" color='green'onPress={incremerntar}></Button>
+        <Button title="decrementar" color='green'></Button>
+      </View>
+
+      <View style= {styles.team}>
+        <Text>Equipe B</Text>
+        <Text>Pontos: 0</Text>
+        <Button title="incremrntar" color='red'></Button>
+        <Button title="decrementar" color='red'></Button>
+      </View>
+
+    </View>
+  );
+}
+
+// eslizacao
+const styles = StyleSheet.create({
+    container: {
+      flex : 1,
+      borderWidth: 6,
+      borderColor: 'red',
+    },
+    team: {
+       flex : 1,
+      borderWidth: 6,
+      borderColor: 'green',
+      justifyContent: 'space-around',
+      alignItems: 'center'
+  },
+});
